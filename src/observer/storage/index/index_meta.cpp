@@ -42,8 +42,8 @@ void IndexMeta::to_json(Json::Value &json_value) const
 
 RC IndexMeta::from_json(const TableMeta &table, const Json::Value &json_value, IndexMeta &index)
 {
-  const Json::Value &name_value  = json_value[FIELD_NAME];
-  const Json::Value &field_value = json_value[FIELD_FIELD_NAME];
+  const Json::Value &name_value  = json_value.get(std::string(FIELD_NAME), Json::Value::null);
+  const Json::Value &field_value = json_value.get(std::string(FIELD_FIELD_NAME), Json::Value::null);
   if (!name_value.isString()) {
     LOG_ERROR("Index name is not a string. json value=%s", name_value.toStyledString().c_str());
     return RC::INTERNAL;

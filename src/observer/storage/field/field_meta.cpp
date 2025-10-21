@@ -93,12 +93,12 @@ RC FieldMeta::from_json(const Json::Value &json_value, FieldMeta &field)
     return RC::INTERNAL;
   }
 
-  const Json::Value &name_value    = json_value[FIELD_NAME];
-  const Json::Value &type_value    = json_value[FIELD_TYPE];
-  const Json::Value &offset_value  = json_value[FIELD_OFFSET];
-  const Json::Value &len_value     = json_value[FIELD_LEN];
-  const Json::Value &visible_value = json_value[FIELD_VISIBLE];
-  const Json::Value &field_id_value = json_value[FIELD_FIELD_ID];
+  const Json::Value &type_value    = json_value.get(std::string(FIELD_TYPE), Json::Value::null);
+  const Json::Value &offset_value  = json_value.get(std::string(FIELD_OFFSET), Json::Value::null);
+  const Json::Value &len_value     = json_value.get(std::string(FIELD_LEN), Json::Value::null);
+  const Json::Value &visible_value = json_value.get(std::string(FIELD_VISIBLE), Json::Value::null);
+  const Json::Value &field_id_value = json_value.get(std::string(FIELD_FIELD_ID), Json::Value::null);
+  const Json::Value &name_value = json_value.get(std::string(FIELD_NAME), Json::Value::null);
 
   if (!name_value.isString()) {
     LOG_ERROR("Field name is not a string. json value=%s", name_value.toStyledString().c_str());
